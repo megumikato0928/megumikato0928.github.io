@@ -3,25 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>军事理论复习题库 · 685题快速检索</title>
-  <meta name="description" content="军事理论复习资料 685 道题快速检索：支持判断题、单选题、多选题，按题干、选项、题号或 PDF 页码查找，答案随时展开，收藏保存在本机。">
-  <meta name="theme-color" content="#173f33">
-  <meta property="og:title" content="军事理论复习题库 · 685题快速检索">
-  <meta property="og:description" content="685 道军事理论复习题，一搜即得。支持题干、选项、题号、PDF 页码检索。">
-  <meta property="og:type" content="website">
+  <title>军事理论题库 · 685题答案解析</title>
+  <meta name="description" content="军事理论复习资料 685 道题快速检索，判断题、单选题、多选题答案直接显示。支持题干、选项、题号与 PDF 页码查找。">
+  <meta name="theme-color" content="#1d5a45">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#results">跳到题目列表</a>
 
-  <header class="topbar" id="top">
-    <div class="topbar-inner">
-      <a class="brand" id="brandHome" href="#" aria-label="军事理论题库，返回页面顶部">
-        <span class="brand-seal" aria-hidden="true">题</span>
+  <header class="site-head">
+    <div class="wrap head-grid">
+      <a class="brand" href="./" aria-label="军事理论题库首页">
+        <span class="brand-mark" aria-hidden="true">题</span>
         <span class="brand-text">
-          <strong>军事理论题库</strong>
-          <small>685 题 · 快速检索</small>
+          <h1>军事理论题库</h1>
+          <p>685 道题 · 答案直接显示</p>
         </span>
       </a>
 
@@ -31,150 +28,38 @@
           <path d="m20 20-3.6-3.6"></path>
         </svg>
         <input id="searchInput" type="search" inputmode="search" enterkeyhint="search"
-               placeholder="搜索题干、选项、题号或「页:5」"
+               placeholder="搜索题目或选项（题号 #123，页码 页:25）"
                aria-label="搜索题目" autocomplete="off" autocapitalize="off" spellcheck="false">
         <button class="search-clear" id="clearSearch" type="button" aria-label="清空搜索" title="清空搜索" hidden>×</button>
-        <kbd class="search-kbd" aria-hidden="true">/</kbd>
       </div>
 
-      <div class="topbar-actions">
-        <button class="btn btn-ghost" id="randomBtn" type="button" aria-label="随机抽取一道题" title="随机抽一题">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M16 3h5v5"></path>
-            <path d="M4 20 21 3"></path>
-            <path d="M21 16v5h-5"></path>
-            <path d="m15 15 6 6"></path>
-            <path d="m4 4 5 5"></path>
-          </svg>
-          <span class="btn-label">随机一题</span>
-        </button>
-        <button class="btn btn-ghost" id="answersToggle" type="button" aria-pressed="false" title="显示或隐藏当前筛选结果的全部答案">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
-            <circle cx="12" cy="12" r="3"></circle>
-          </svg>
-          <span class="btn-label">显示答案</span>
-        </button>
+      <div class="tabs-row">
+        <div class="tabs" id="typeTabs" role="group" aria-label="按题型筛选">
+          <button class="tab is-active" type="button" data-type="全部" aria-pressed="true">全部 <span>685</span></button>
+          <button class="tab" type="button" data-type="判断题" aria-pressed="false">判断题 <span>231</span></button>
+          <button class="tab" type="button" data-type="单选题" aria-pressed="false">单选题 <span>213</span></button>
+          <button class="tab" type="button" data-type="多选题" aria-pressed="false">多选题 <span>241</span></button>
+        </div>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow">复习资料 · 685 道题 · 100 页原卷</p>
-          <h1 id="heroTitle">搜题、看答案，<br><em>一页就够。</em></h1>
-          <p class="hero-desc">覆盖判断题、单选题、多选题。支持题干、选项、题号与 PDF 页码检索，答案可随时展开，收藏自动保存在本机。</p>
-          <div class="quick-searches" aria-label="快捷搜索">
-            <span>试试：</span>
-            <button class="quick-chip" type="button" data-query="孙子兵法">孙子兵法</button>
-            <button class="quick-chip" type="button" data-query="国防">国防</button>
-            <button class="quick-chip" type="button" data-query="航空母舰">航空母舰</button>
-            <button class="quick-chip" type="button" data-query="页:25">页:25</button>
-          </div>
-        </div>
+  <main class="wrap main">
+    <div class="result-bar" id="resultBar">
+      <p id="resultSummary" role="status" aria-live="polite"></p>
+      <button class="text-btn" id="clearFilters" type="button" hidden>清空筛选</button>
+    </div>
 
-        <div class="hero-stats" aria-label="题库统计">
-          <div class="stat-card stat-main">
-            <span class="stat-number">685</span>
-            <span class="stat-label">道题 · 均含答案</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number-sm">231</span>
-            <span class="stat-label-sm">判断题</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number-sm">213</span>
-            <span class="stat-label-sm">单选题</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number-sm">241</span>
-            <span class="stat-label-sm">多选题</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number-sm">100</span>
-            <span class="stat-label-sm">页原卷</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="browse" aria-label="题目浏览">
-      <div class="browse-inner">
-        <div class="filter-row">
-          <div class="type-tabs" id="typeTabs" role="group" aria-label="按题型筛选">
-            <button class="type-tab is-active" type="button" data-type="全部" aria-pressed="true">
-              全部 <span class="count">685</span>
-            </button>
-            <button class="type-tab" type="button" data-type="判断题" aria-pressed="false">
-              判断题 <span class="count">231</span>
-            </button>
-            <button class="type-tab" type="button" data-type="单选题" aria-pressed="false">
-              单选题 <span class="count">213</span>
-            </button>
-            <button class="type-tab" type="button" data-type="多选题" aria-pressed="false">
-              多选题 <span class="count">241</span>
-            </button>
-          </div>
-
-          <div class="filter-aux">
-            <button class="filter-btn" id="favoriteFilter" type="button" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
-                <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"></path>
-              </svg>
-              <span>只看收藏</span>
-              <span class="count" id="favCount">0</span>
-            </button>
-            <label class="sort-label" for="sortSelect">
-              排序
-              <select id="sortSelect">
-                <option value="id-asc">题号正序</option>
-                <option value="id-desc">题号倒序</option>
-                <option value="page">PDF 页码</option>
-              </select>
-            </label>
-          </div>
-        </div>
-
-        <div class="result-bar" id="resultBar">
-          <p id="resultSummary" role="status" aria-live="polite"></p>
-          <button class="text-btn" id="clearFilters" type="button" hidden>清空筛选</button>
-        </div>
-
-        <div id="results" class="results" aria-live="polite"></div>
-        <nav id="pagination" class="pagination" aria-label="题目分页"></nav>
-      </div>
-    </section>
+    <div id="results" class="results" aria-live="polite"></div>
+    <nav id="pagination" class="pagination" aria-label="题目分页"></nav>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p><strong>军事理论复习题库</strong> · 共 685 题 · 数据来自《复习资料（已加页码）.pdf》</p>
-      <p>支持题号 <code>#123</code>、页码 <code>页:25</code>，多个关键词用空格分隔。纯静态网站，搜索与收藏均在本机浏览器完成。</p>
-      <p class="footer-links">
-        <a id="repoLink" href="https://github.com/megumikato0928/military-theory-lookup" target="_blank" rel="noopener">GitHub 仓库</a>
-        <a href="source/复习资料（已加页码）.pdf" target="_blank" rel="noopener">查看原卷 PDF</a>
-        <a href="#top">回到顶部</a>
-      </p>
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <span>军事理论题库 · 共 685 题</span>
+      <a href="source/复习资料（已加页码）.pdf" target="_blank" rel="noopener">原卷 PDF</a>
     </div>
   </footer>
-
-  <dialog class="modal" id="randomDialog" aria-labelledby="randomDialogTitle">
-    <div class="modal-card">
-      <header class="modal-head">
-        <p class="modal-kicker" id="randomDialogTitle">随机抽题</p>
-        <button class="icon-btn" type="button" data-close-dialog aria-label="关闭随机抽题" title="关闭">×</button>
-      </header>
-      <div id="randomContent"></div>
-      <footer class="modal-actions">
-        <button class="btn btn-outline" id="randomAgain" type="button">换一题</button>
-        <button class="btn btn-primary" id="randomReveal" type="button">查看答案</button>
-      </footer>
-    </div>
-  </dialog>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data/questions.js"></script>
   <script src="app.js"></script>
